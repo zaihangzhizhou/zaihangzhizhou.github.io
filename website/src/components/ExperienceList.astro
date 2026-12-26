@@ -1,0 +1,45 @@
+---
+import { formatPeriod, projects } from '../lib/data';
+import type { ExperienceEntry } from '../lib/types';
+
+interface Props {
+  entries: ExperienceEntry[];
+}
+
+const { entries } = Astro.props;
+
+const typeLabels: Record<string, string> = {
+  project: '项目',
+  graduation: '毕业设计',
+  activity: '技术活动',
+  practice: '技术实践',
+  competition: '竞赛',
+};
+
+const projectSlugs = new Set(projects.map((project) => project.slug));
+---
+
+<div class="experience-list">
+  {
+    entries.map((entry) => (
+      <article class="experience-item">
+        <div class="experience-meta">
+          <span>{typeLabels[entry.type] ?? entry.type}</span>
+          <span>{formatPeriod(entry.period)}</span>
+        </div>
+        <h3 class="experience-title">
+          {entry.projectSlug && projectSlugs.has(entry.projectSlug) ? (
+            <a href={`/projects/${entry.projectSlug}/`}>{entry.title}</a>
+          ) : (
+            entry.title
+          )}
+        </h3>
+        <p class="experience-summary">{entry.summary}</p>
+        <div class="experience-details">
+          {entry.organization && !/^待/.test(entry.organization) && <span>{entry.organization}</span>}
+          <span>{formatPeriod(entry.role)}</span>
+        </div>
+      </article>
+    ))
+  }
+</div>

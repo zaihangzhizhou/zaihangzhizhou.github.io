@@ -1,0 +1,29 @@
+[
+  {
+    "type": "project",
+    "title": "示例项目 A",
+    "organization": "",
+    "role": "角色",
+    "period": "20XX.XX—20XX.XX",
+    "summary": "项目经历摘要示例。",
+    "projectSlug": "sample-project"
+  },
+  {
+    "type": "project",
+    "title": "示例项目 B",
+    "organization": "",
+    "role": "角色",
+    "period": "20XX.XX—20XX.XX",
+    "summary": "第二个项目经历示例。",
+    "projectSlug": "sample-project-2"
+  },
+  {
+    "type": "practice",
+    "title": "示例经历",
+    "organization": "组织名称",
+    "role": "角色",
+    "period": "20XX.XX—20XX.XX",
+    "summary": "实践经历摘要示例。",
+    "projectSlug": ""
+  }
+]

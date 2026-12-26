@@ -1,0 +1,182 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { awards, formatPeriod, isEmail, profile, projects } from '../lib/data';
+
+const education = profile.education;
+const hasEmail = isEmail(profile.email);
+---
+
+<BaseLayout
+  title="简历"
+  description={`${profile.name}的简历：教育经历、项目经历、专业技能和联系方式。`}
+>
+  <div class="page-header resume-page-header">
+    <div class="container page-header-inner">
+      <div>
+        <div class="eyebrow">简历</div>
+        <h1 class="page-title">简历</h1>
+        <p class="page-description">{profile.name} · {profile.headline}</p>
+      </div>
+      <button class="button button-primary print-button" id="print-resume" type="button">
+        打印 / 导出 PDF
+      </button>
+    </div>
+  </div>
+
+  <div class="container resume-wrap">
+    <article class="resume-paper">
+      <header class="resume-head">
+        <div>
+          <h2 class="resume-name">{profile.name}</h2>
+          <p class="resume-english">{profile.englishName}</p>
+          <p class="resume-role">{profile.role}</p>
+        </div>
+        <div class="resume-contact">
+          <a href={profile.github} target="_blank" rel="noreferrer">{profile.github.replace(/^https?:\/\//, '')}</a>
+          {
+            hasEmail ? (
+              <a href={`mailto:${profile.email}`}>{profile.email}</a>
+            ) : (
+              <span>邮箱：待填写</span>
+            )
+          }
+          <span>地点：{profile.location}</span>
+        </div>
+      </header>
+
+      <section class="resume-section">
+        <h2>基本信息</h2>
+        <dl class="resume-basic-grid">
+          <div>
+            <dt>姓名</dt>
+            <dd>{profile.name}</dd>
+          </div>
+          <div>
+            <dt>英文名</dt>
+            <dd>{profile.englishName}</dd>
+          </div>
+          <div>
+            <dt>学校</dt>
+            <dd>{education[0]?.school ?? '待补充'}</dd>
+          </div>
+          <div>
+            <dt>专业</dt>
+            <dd>{education[0]?.major ?? '待补充'}</dd>
+          </div>
+          <div>
+            <dt>就读时间</dt>
+            <dd>{education[0]?.period ?? '待补充'}</dd>
+          </div>
+          <div>
+            <dt>技术方向</dt>
+            <dd>{profile.focus.join('、')}</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="resume-section">
+        <h2>教育经历</h2>
+        {
+          education.map((entry) => (
+            <div class="resume-item">
+              <div class="resume-item-head">
+                <h3>{entry.school}</h3>
+                <span>{entry.period}</span>
+              </div>
+              <p>{entry.major}</p>
+              {entry.description && <p>{entry.description}</p>}
+            </div>
+          ))
+        }
+        {
+          profile.graduationProject && (
+            <div class="resume-item">
+              <div class="resume-item-head">
+                <h3>毕业设计</h3>
+                <span>待补充</span>
+              </div>
+              <p>{profile.graduationProject}</p>
+            </div>
+          )
+        }
+      </section>
+
+      <section class="resume-section">
+        <h2>专业技能</h2>
+        <div class="tag-list">
+          {profile.skills.map((skill) => <span class="tag">{skill}</span>)}
+        </div>
+      </section>
+
+      <section class="resume-section">
+        <h2>项目经历</h2>
+        {
+          projects.map((project) => (
+            <div class="resume-item">
+              <div class="resume-item-head">
+                <h3>{project.title}</h3>
+                <span>{formatPeriod(project.period)}</span>
+              </div>
+              <p>{project.summary}</p>
+              <p class="resume-item-meta">
+                角色：{formatPeriod(project.role)} · 状态：{project.status}
+              </p>
+              <div class="tag-list">
+                {project.stack.map((item) => <span class="tag">{item}</span>)}
+              </div>
+            </div>
+          ))
+        }
+      </section>
+
+      <section class="resume-section">
+        <h2>技术实践</h2>
+        <ul class="resume-list">
+          <li>项目实践：{projects.map((project) => project.title).join('、')}</li>
+          <li>技术方向：{profile.focus.join('、')}</li>
+          <li>相关技术：{profile.skills.join('、')}</li>
+        </ul>
+      </section>
+
+      <section class="resume-section">
+        <h2>荣誉与奖项</h2>
+        {
+          awards.length > 0 ? (
+            awards.map((award) => (
+              <div class="resume-item">
+                <div class="resume-item-head">
+                  <h3>{award.title}</h3>
+                  <span>{award.date || '待补充'}</span>
+                </div>
+                <p>{award.description}</p>
+              </div>
+            ))
+          ) : (
+            <p class="placeholder">待补充。</p>
+          )
+        }
+      </section>
+
+      <section class="resume-section">
+        <h2>联系方式</h2>
+        <div class="resume-contact resume-contact-bottom">
+          <a href={profile.github} target="_blank" rel="noreferrer">{profile.github}</a>
+          {
+            hasEmail ? (
+              <a href={`mailto:${profile.email}`}>{profile.email}</a>
+            ) : (
+              <span>邮箱：待填写</span>
+            )
+          }
+          <span>地点：{profile.location}</span>
+        </div>
+      </section>
+    </article>
+  </div>
+</BaseLayout>
+
+<script>
+  document.getElementById('print-resume')?.addEventListener('click', () => {
+    window.print();
+  });
+</script>

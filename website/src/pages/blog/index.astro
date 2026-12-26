@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogCard from '../../components/BlogCard.astro';
+import { getPublishedPosts } from '../../lib/blog';
+
+const posts = await getPublishedPosts();
+---
+
+<BaseLayout
+  title="博客"
+  description="个人技术博客：记录项目开发、技术学习和实践。"
+>
+  <div class="page-header">
+    <div class="container">
+      <div class="eyebrow">博客</div>
+      <h1 class="page-title">博客</h1>
+      <p class="page-description">记录开发过程、技术问题和项目进展。</p>
+    </div>
+  </div>
+
+  <div class="container section-block">
+    {
+      posts.length > 0 ? (
+        <div class="post-list">
+          {posts.map((post) => <BlogCard post={post} />)}
+        </div>
+      ) : (
+        <p class="placeholder">还没有公开文章。</p>
+      )
+    }
+  </div>
+</BaseLayout>

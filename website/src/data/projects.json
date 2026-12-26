@@ -1,0 +1,26 @@
+[
+  {
+    "slug": "sample-project",
+    "title": "示例项目 A",
+    "summary": "项目简介示例。",
+    "stack": ["技术一", "技术二"],
+    "period": "20XX.XX—20XX.XX",
+    "status": "进行中",
+    "role": "角色",
+    "repo": "",
+    "featured": true,
+    "order": 1
+  },
+  {
+    "slug": "sample-project-2",
+    "title": "示例项目 B",
+    "summary": "第二个项目示例。",
+    "stack": ["技术三"],
+    "period": "20XX.XX—20XX.XX",
+    "status": "进行中",
+    "role": "角色",
+    "repo": "",
+    "featured": true,
+    "order": 2
+  }
+]

@@ -1,0 +1,8 @@
+packages:
+  - website
+  - editor/server
+  - editor/frontend
+
+allowBuilds:
+  esbuild: true
+  sharp: true

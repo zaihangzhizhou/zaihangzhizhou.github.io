@@ -1,0 +1,32 @@
+---
+title: 站点说明
+description: 站点结构、内容来源和本地编辑方式。
+pubDate: 2026-12-26
+category: 站点开发
+tags:
+  - Astro
+  - TypeScript
+  - GitHub Pages
+draft: false
+---
+
+站点使用 Astro 5 构建，内容来自 `website/src/content/` 与 `website/src/data/`。博客文章和项目专题使用 Markdown/MDX。
+
+项目专题示例见 [示例项目 A](/projects/sample-project/)。
+
+## 内容管理
+
+本地编辑器使用 React + Vite，API 使用 Node.js + Express，内容以 JSON 和 Markdown/MDX 保存。
+
+启动后，可以在编辑器中维护个人资料、项目、博客和媒体资源，并查看内容检查结果。
+
+```bash
+pnpm install
+pnpm dev
+```
+
+网站：`http://localhost:4321`；编辑器：`http://localhost:5173`；API：`http://127.0.0.1:4318`。
+
+## 草稿
+
+文章 frontmatter 中的 `draft: true` 会阻止文章生成公开路由，也不会出现在博客列表和 RSS 中。

@@ -1,0 +1,73 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatPeriod, projects } from '../../lib/data';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('projects');
+  const knownSlugs = new Set(projects.map((project) => project.slug));
+
+  return entries
+    .filter((entry) => knownSlugs.has(entry.id))
+    .map((entry) => ({ params: { slug: entry.id } }));
+}
+
+const slug = String(Astro.params.slug);
+const entries = await getCollection('projects');
+const entry = entries.find((item) => item.id === slug);
+const project = projects.find((item) => item.slug === slug);
+
+if (!entry || !project) {
+  throw new Error(`项目专题不存在或缺少项目数据：${slug}`);
+}
+
+const { Content } = await render(entry);
+---
+
+<BaseLayout title={project.title} description={project.summary}>
+  <header class="page-header project-header">
+    <div class="container">
+      <a class="back-link" href="/projects/">← 项目</a>
+      <div class="eyebrow">项目专题</div>
+      <h1 class="page-title">{project.title}</h1>
+      <p class="page-description">{project.summary}</p>
+
+      <div class="tag-list">
+        {project.stack.map((item) => <span class="tag">{item}</span>)}
+      </div>
+
+      <dl class="project-meta-bar">
+        <div>
+          <dt>项目周期</dt>
+          <dd>{formatPeriod(project.period)}</dd>
+        </div>
+        <div>
+          <dt>当前状态</dt>
+          <dd>{project.status}</dd>
+        </div>
+        <div>
+          <dt>项目角色</dt>
+          <dd>{formatPeriod(project.role)}</dd>
+        </div>
+      </dl>
+
+      <div class="project-actions">
+        {
+          project.repo ? (
+            <a class="button button-primary" href={project.repo} target="_blank" rel="noreferrer">
+              GitHub 仓库 <span aria-hidden="true">↗</span>
+            </a>
+          ) : (
+            <span class="button button-secondary disabled">仓库待补充</span>
+          )
+        }
+      </div>
+    </div>
+  </header>
+
+  <div class="container project-content-wrap">
+    <article class="prose project-prose">
+      <Content />
+    </article>
+  </div>
+</BaseLayout>

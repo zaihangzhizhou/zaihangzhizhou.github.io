@@ -1,0 +1,42 @@
+---
+import { formatPeriod } from '../lib/data';
+import type { Project } from '../lib/types';
+
+interface Props {
+  project: Project;
+  hasTopic: boolean;
+}
+
+const { project, hasTopic } = Astro.props;
+---
+
+<article class="project-card">
+  <div class="project-card-head">
+    <h3 class="project-card-title">{project.title}</h3>
+    <span class="project-status">{project.status}</span>
+  </div>
+  <p class="project-card-summary">{project.summary}</p>
+
+  <div class="tag-list" aria-label="技术栈">
+    {project.stack.map((item) => <span class="tag">{item}</span>)}
+  </div>
+
+  <dl class="project-meta">
+    <div>
+      <dt>周期</dt>
+      <dd>{formatPeriod(project.period)}</dd>
+    </div>
+    <div>
+      <dt>角色</dt>
+      <dd>{formatPeriod(project.role)}</dd>
+    </div>
+  </dl>
+
+  <div class="project-links">
+    {hasTopic && <a href={`/projects/${project.slug}/`}>项目专题 →</a>}
+    {project.repo && (
+      <a href={project.repo} target="_blank" rel="noreferrer">GitHub 仓库 ↗</a>
+    )}
+    {!project.repo && <span class="placeholder">仓库待补充</span>}
+  </div>
+</article>

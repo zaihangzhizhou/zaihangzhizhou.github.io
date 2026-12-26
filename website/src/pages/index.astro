@@ -1,0 +1,152 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlogCard from '../components/BlogCard.astro';
+import ExperienceList from '../components/ExperienceList.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { getPublishedPosts } from '../lib/blog';
+import {
+  education,
+  featuredProjects,
+  isEmail,
+  profile,
+  projectExperiences,
+} from '../lib/data';
+
+const projectEntries = await getCollection('projects');
+const topicSlugs = new Set(projectEntries.map((entry) => entry.id));
+const posts = await getPublishedPosts();
+const latestPosts = posts.slice(0, 3);
+const educationEntry = education[0];
+const hasEmail = isEmail(profile.email);
+---
+
+<BaseLayout title="个人技术门户" description={profile.bio}>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow">{profile.headline}</div>
+        <h1 class="hero-title">{profile.name}</h1>
+        <p class="hero-english">{profile.englishName}</p>
+        <p class="hero-role">{profile.role}</p>
+        <p class="hero-bio">{profile.bio}</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href={profile.github} target="_blank" rel="noreferrer">
+            GitHub <span aria-hidden="true">↗</span>
+          </a>
+          <a class="button button-secondary" href="/resume/">查看简历</a>
+          {
+            hasEmail ? (
+              <a class="button button-quiet" href={`mailto:${profile.email}`}>
+                邮箱
+              </a>
+            ) : (
+              <span class="button button-quiet disabled">邮箱待填写</span>
+            )
+          }
+        </div>
+      </div>
+
+      <aside class="profile-panel" aria-label="个人简介摘要">
+        <div class="profile-panel-head">
+          <img
+            class="profile-avatar"
+            src={profile.avatar}
+            alt="头像占位图"
+            width="88"
+            height="88"
+          />
+          <div>
+            <span class="panel-label">教育背景</span>
+            <strong>{educationEntry?.school ?? '待补充'}</strong>
+            <span>{educationEntry?.major ?? '待补充'}</span>
+            <span>{educationEntry?.period ?? '待补充'}</span>
+          </div>
+        </div>
+
+        <div class="profile-panel-section">
+          <span class="panel-label">技术方向</span>
+          <div class="tag-list">
+            {profile.focus.map((item) => <span class="tag">{item}</span>)}
+          </div>
+        </div>
+
+        {
+          profile.graduationProject && (
+            <div class="profile-panel-section">
+              <span class="panel-label">毕业设计</span>
+              <p>{profile.graduationProject}</p>
+            </div>
+          )
+        }
+
+        <div class="profile-panel-section">
+          <span class="panel-label">常用技术</span>
+          <div class="tag-list">
+            {profile.skills.slice(0, 6).map((item) => <span class="tag">{item}</span>)}
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeading
+        kicker="项目"
+        title="精选项目"
+        description="精选项目与代表工作。"
+        actionHref="/projects/"
+        actionLabel="全部项目"
+      />
+      <div class="project-grid">
+        {
+          featuredProjects.map((project) => (
+            <ProjectCard project={project} hasTopic={topicSlugs.has(project.slug)} />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <SectionHeading
+        kicker="博客"
+        title="最新文章"
+        description="记录开发过程、技术问题和项目进展。"
+        actionHref="/blog/"
+        actionLabel="全部文章"
+      />
+      {
+        latestPosts.length > 0 ? (
+          <div class="post-list">
+            {latestPosts.map((post) => <BlogCard post={post} />)}
+          </div>
+        ) : (
+          <p class="placeholder">还没有文章。</p>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeading
+        kicker="经历"
+        title="开发经历"
+        description="学习、项目与实践经历。"
+        actionHref="/experience/"
+        actionLabel="全部经历"
+      />
+      {
+        projectExperiences.length > 0 ? (
+          <ExperienceList entries={projectExperiences} />
+        ) : (
+          <p class="placeholder">经历信息待补充。</p>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,31 @@
+---
+import { brandMark, isEmail, profile } from '../lib/data';
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="/" aria-label={`${profile.name}首页`}>
+        <span class="brand-mark" aria-hidden="true">{brandMark}</span>
+        <span class="brand-name">{profile.name}</span>
+      </a>
+      <p>{profile.headline}</p>
+    </div>
+
+    <div class="footer-contact">
+      <span class="footer-label">联系方式</span>
+      <a href={profile.github} target="_blank" rel="noreferrer">{profile.github.replace(/^https?:\/\//, '')}</a>
+      {
+        isEmail(profile.email) ? (
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+        ) : (
+          <span class="placeholder">邮箱待填写</span>
+        )
+      }
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© {new Date().getFullYear()} {profile.name}</span>
+    <span>个人技术门户</span>
+  </div>
+</footer>

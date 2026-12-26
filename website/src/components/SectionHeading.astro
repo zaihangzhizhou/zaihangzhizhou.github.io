@@ -1,0 +1,26 @@
+---
+interface Props {
+  kicker?: string;
+  title: string;
+  description?: string;
+  actionHref?: string;
+  actionLabel?: string;
+}
+
+const { kicker, title, description, actionHref, actionLabel } = Astro.props;
+---
+
+<div class="section-heading">
+  <div class="section-heading-copy">
+    {kicker && <div class="section-kicker">{kicker}</div>}
+    <h2 class="section-title">{title}</h2>
+    {description && <p class="section-description">{description}</p>}
+  </div>
+  {
+    actionHref && actionLabel && (
+      <a class="section-link" href={actionHref}>
+        {actionLabel} →
+      </a>
+    )
+  }
+</div>

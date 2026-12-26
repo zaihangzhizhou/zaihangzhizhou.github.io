@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { projects } from '../../lib/data';
+
+const entries = await getCollection('projects');
+const topicSlugs = new Set(entries.map((entry) => entry.id));
+---
+
+<BaseLayout
+  title="项目"
+  description="代表项目、技术栈和项目专题。"
+>
+  <div class="page-header">
+    <div class="container">
+      <div class="eyebrow">项目</div>
+      <h1 class="page-title">项目</h1>
+      <p class="page-description">代表项目与技术实践。</p>
+    </div>
+  </div>
+
+  <div class="container section-block">
+    <div class="project-grid">
+      {
+        projects.map((project) => (
+          <ProjectCard project={project} hasTopic={topicSlugs.has(project.slug)} />
+        ))
+      }
+    </div>
+  </div>
+</BaseLayout>

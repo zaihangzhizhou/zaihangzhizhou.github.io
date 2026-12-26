@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ExperienceList from '../components/ExperienceList.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { awards, education, experiences } from '../lib/data';
+---
+
+<BaseLayout title="经历" description="学习经历、开发经历、技术实践与荣誉。">
+  <div class="page-header">
+    <div class="container">
+      <div class="eyebrow">经历</div>
+      <h1 class="page-title">经历</h1>
+      <p class="page-description">学习经历、开发经历与荣誉记录。</p>
+    </div>
+  </div>
+
+  <div class="container section-block experience-page">
+    <section class="content-section">
+      <SectionHeading kicker="学习" title="教育经历" />
+      <div class="education-list">
+        {
+          education.map((entry) => (
+            <article class="education-item">
+              <div class="education-head">
+                <h3>{entry.school}</h3>
+                <span>{entry.period}</span>
+              </div>
+              <p>{entry.major}</p>
+              {entry.description && <p>{entry.description}</p>}
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="content-section">
+      <SectionHeading kicker="项目" title="开发经历" />
+      <ExperienceList entries={experiences} />
+    </section>
+
+    <section class="content-section">
+      <SectionHeading kicker="荣誉" title="荣誉与奖项" />
+      {
+        awards.length > 0 ? (
+          <div class="award-list">
+            {awards.map((award) => (
+              <article class="award-item">
+                <div class="award-head">
+                  <h3>{award.title}</h3>
+                  <span>{award.date || '待补充'}</span>
+                </div>
+                {award.issuer && <p>{award.issuer}</p>}
+                <p>{award.description}</p>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <p class="placeholder">荣誉与奖项信息待补充。</p>
+        )
+      }
+    </section>
+  </div>
+</BaseLayout>

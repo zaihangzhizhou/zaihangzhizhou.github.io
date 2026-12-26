@@ -1,0 +1,23 @@
+{
+  "name": "你的名字",
+  "englishName": "Your Name",
+  "role": "身份或职业方向",
+  "headline": "一句话介绍技术方向",
+  "bio": "在此填写个人简介和关注方向。",
+  "github": "https://github.com/your-username",
+  "email": "待填写",
+  "location": "待填写",
+  "avatar": "/images/avatar-placeholder.svg",
+  "focus": ["技术方向一", "技术方向二"],
+  "skills": ["语言", "框架", "工具"],
+  "interests": [],
+  "education": [
+    {
+      "school": "学校名称",
+      "major": "专业名称",
+      "period": "20XX.XX—20XX.XX",
+      "description": ""
+    }
+  ],
+  "graduationProject": ""
+}
