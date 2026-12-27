@@ -7,5 +7,14 @@
     "period": "待补充",
     "summary": "面向 RISC-V 64 位的宏内核操作系统，提供 Linux 兼容 ABI 与 Debian 用户态。",
     "projectSlug": "lios"
+  },
+  {
+    "type": "project",
+    "title": "HLWebServer",
+    "organization": "",
+    "role": "独立开发者",
+    "period": "2025.09 至今",
+    "summary": "用 C++20 编写的 HTTP 服务器库，基于 epoll、非阻塞 I/O 和线程池，提供 HTTP/1.1 连接、路由和静态文件服务。",
+    "projectSlug": "hlwebserver"
   }
 ]

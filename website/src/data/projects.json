@@ -11,5 +11,18 @@
     "website": "https://zaihangzhizhou.github.io/lios-website/",
     "featured": true,
     "order": 1
+  },
+  {
+    "slug": "hlwebserver",
+    "title": "HLWebServer",
+    "summary": "用 C++20 编写的 HTTP 服务器库，基于 epoll、非阻塞 I/O 和线程池，支持 HTTP/1.1 持久连接、pipelining、路由和静态文件服务。",
+    "stack": ["C++20", "epoll", "HTTP/1.1", "线程池", "CMake", "Linux"],
+    "period": "2025.09 至今",
+    "status": "1.0.0 开发版本",
+    "role": "独立开发者",
+    "repo": "https://github.com/zaihangzhizhou/HLWebServer",
+    "website": "https://zaihangzhizhou.github.io/hlwebserver-website/",
+    "featured": true,
+    "order": 2
   }
 ]

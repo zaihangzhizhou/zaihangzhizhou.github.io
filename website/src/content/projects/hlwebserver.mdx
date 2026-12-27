@@ -1,0 +1,66 @@
+HLWebServer 是一个用 C++20 编写的 HTTP 服务器库，使用 epoll、非阻塞 I/O 和线程池处理连接。它提供 HTTP/1.1 持久连接、pipelining、路由、请求体解析和基于 sendfile 的静态文件服务，并以静态库和 CMake 包的形式提供。
+
+HLWebServer 不是完整的 Web 应用框架，不包含模板、ORM、认证、TLS、HTTP/2 或 WebSocket。
+
+## 设计目标
+
+- 事件循环、连接管理、请求解析、路由和静态文件发送集中在库中。
+- 运行参数通过 `ServerConfig` 设置，不读取配置文件。
+- 请求行、请求头、请求体和 pipeline 有可配置上限。
+- 提供 CMake 安装、导出和 `find_package(HLWebServer)`。
+
+## 系统架构
+
+```text
+Router / 处理函数
+Session · Parser · Request · Response
+ConnectionHandler · ConnectionManager · ThreadPool · HeapTimer
+Epoller · Acceptor · Connection · Buffer
+Linux epoll · eventfd · sendfile
+```
+
+事件循环线程负责 epoll 和 accept，工作线程处理读取、解析、路由和响应。连接通过 `EPOLLONESHOT` 保证同一时刻只由一个线程处理。
+
+## HTTP 与连接
+
+- 只接受 HTTP/1.0 与 HTTP/1.1，支持 keep-alive、pipelining 和半关闭处理。
+- 支持 GET、POST、DELETE 和 OPTIONS；Router 支持静态路径和 `:param` 参数路径。
+- 请求头大小写不敏感；拒绝冲突的 `Content-Length` / `Transfer-Encoding`、obs-fold 和非法头名。
+- 请求体按 `Content-Type` 解析 form、JSON 或 multipart。
+- 请求行、头部、请求体和 pipeline 的上限由 `HttpLimits` 配置。
+
+## 静态文件
+
+启用 `static_dir` 后，未命中路由的请求从该目录发送文件。响应头使用 `writev`，正文使用 `sendfile`；文件缺失或无读取权限时优先使用 `static_dir` 下的 `403.html` / `404.html`，错误页缺失时回退到内置响应。
+
+## 构建和运行
+
+```bash
+sudo apt update
+sudo apt install cmake g++ libfmt-dev nlohmann-json3-dev
+cmake -S . -B build
+cmake --build build -j
+./build/bin/http_server
+curl http://127.0.0.1:8080/
+```
+
+## 测试与 CI
+
+- GoogleTest 单元测试覆盖 Buffer、Parser、Request/Response、Router、Logger、定时器、线程池和工具函数。
+- 集成测试覆盖 HTTP 协议、连接 I/O 和生命周期。
+- CI 运行 ASan、UBSan 和 TSan 三个 Sanitizer 任务。
+- 静态文件基准测试位于 `benchmarks/`，使用 wrk，不参与 CTest。
+
+## 当前限制
+
+- 只支持 Linux 和 IPv4，只接受 HTTP/1.0 与 HTTP/1.1。
+- 不支持 TLS、HTTP/2、WebSocket、chunked 传输编码和响应压缩。
+- 静态文件不提供 Range、ETag 或 Last-Modified。
+- 仓库当前没有 Git tag、GitHub Release 或 roadmap；后续工作以 Issue 和提交记录为准。
+
+## 相关链接
+
+- 项目网站：[HLWebServer Website](https://zaihangzhizhou.github.io/hlwebserver-website/)
+- 代码仓库：[zaihangzhizhou/HLWebServer](https://github.com/zaihangzhizhou/HLWebServer)
+- API 文档：[Doxygen](https://zaihangzhizhou.github.io/HLWebServer/)
+- 许可证：Apache-2.0
