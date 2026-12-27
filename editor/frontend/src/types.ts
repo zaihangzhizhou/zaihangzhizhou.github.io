@@ -31,6 +31,7 @@ export interface Project {
   status: string;
   role: string;
   repo: string;
+  website: string;
   featured: boolean;
   order: number;
   hasContent?: boolean;

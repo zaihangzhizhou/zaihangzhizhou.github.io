@@ -67,7 +67,7 @@ pnpm dev
 - `website/src/content/blog/` 下的文章
 - `website/public/images/avatar-placeholder.svg` 和 `website/public/favicon.svg`
 
-这些内容也可以通过本地编辑器修改。项目列表来自 `website/src/data/projects.json`，专题文件名为 `<slug>.mdx`。`draft: true` 的文章不会生成公开路由，也不会出现在列表和 RSS 中。
+这些内容也可以通过本地编辑器修改。项目列表来自 `website/src/data/projects.json`，专题文件名为 `<slug>.mdx`；项目条目的 `repo` 和 `website` 分别用于仓库和项目网站链接。`draft: true` 的文章不会生成公开路由，也不会出现在列表和 RSS 中。
 
 图片和视频放在 `website/public/uploads/`。
 

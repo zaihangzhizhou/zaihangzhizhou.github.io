@@ -13,6 +13,7 @@ function payload(project: Project) {
     status: project.status,
     role: project.role,
     repo: project.repo,
+    website: project.website,
     featured: project.featured,
     order: project.order,
   };

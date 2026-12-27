@@ -223,6 +223,9 @@ async function main() {
     } else {
       addIssue('warning', projectFile, `${label} 尚未填写仓库地址。`);
     }
+    if (project.website) {
+      checkUrl(projectFile, project.website, `${label} 的项目网站地址`);
+    }
   }
 
   const projectContentFiles = await listMarkdown(PROJECT_CONTENT_DIR);

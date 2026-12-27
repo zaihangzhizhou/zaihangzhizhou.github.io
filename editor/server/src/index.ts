@@ -273,6 +273,9 @@ function projectForSave(existing: Project | undefined, body: Record<string, unkn
     status: existing ? asString(body.status, existing.status) : asString(body.status),
     role: existing ? asString(body.role, existing.role) : asString(body.role),
     repo: existing ? asString(body.repo, existing.repo) : asString(body.repo),
+    website: existing
+      ? asString(body.website, existing.website ?? '')
+      : asString(body.website),
     featured: existing ? asBoolean(body.featured, existing.featured) : asBoolean(body.featured),
     order: existing ? asNumber(body.order, existing.order) : asNumber(body.order, 0),
   };

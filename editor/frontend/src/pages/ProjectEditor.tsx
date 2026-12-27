@@ -13,6 +13,7 @@ const emptyProject = (order: number): Project => ({
   status: '待补充',
   role: '待补充',
   repo: '',
+  website: '',
   featured: false,
   order,
 });
@@ -216,6 +217,13 @@ export default function ProjectEditor() {
           <label className="field">
             <span>仓库地址</span>
             <input value={project.repo} onChange={(event) => update('repo', event.target.value)} />
+          </label>
+          <label className="field">
+            <span>项目网站</span>
+            <input
+              value={project.website}
+              onChange={(event) => update('website', event.target.value)}
+            />
           </label>
           <label className="field">
             <span>排序</span>

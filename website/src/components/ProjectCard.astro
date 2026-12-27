@@ -34,9 +34,12 @@ const { project, hasTopic } = Astro.props;
 
   <div class="project-links">
     {hasTopic && <a href={`/projects/${project.slug}/`}>项目专题 →</a>}
+    {project.website && (
+      <a href={project.website} target="_blank" rel="noreferrer">项目网站 ↗</a>
+    )}
     {project.repo && (
       <a href={project.repo} target="_blank" rel="noreferrer">GitHub 仓库 ↗</a>
     )}
-    {!project.repo && <span class="placeholder">仓库待补充</span>}
+    {!project.website && !project.repo && <span class="placeholder">项目链接待补充</span>}
   </div>
 </article>

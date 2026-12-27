@@ -53,13 +53,25 @@ const { Content } = await render(entry);
 
       <div class="project-actions">
         {
+          project.website && (
+            <a class="button button-primary" href={project.website} target="_blank" rel="noreferrer">
+              项目网站 <span aria-hidden="true">↗</span>
+            </a>
+          )
+        }
+        {
           project.repo ? (
-            <a class="button button-primary" href={project.repo} target="_blank" rel="noreferrer">
+            <a
+              class={`button ${project.website ? 'button-secondary' : 'button-primary'}`}
+              href={project.repo}
+              target="_blank"
+              rel="noreferrer"
+            >
               GitHub 仓库 <span aria-hidden="true">↗</span>
             </a>
-          ) : (
-            <span class="button button-secondary disabled">仓库待补充</span>
-          )
+          ) : !project.website ? (
+            <span class="button button-secondary disabled">项目链接待补充</span>
+          ) : null
         }
       </div>
     </div>

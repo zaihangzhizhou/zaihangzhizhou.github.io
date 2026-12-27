@@ -1,29 +1,11 @@
 [
   {
     "type": "project",
-    "title": "示例项目 A",
+    "title": "LIOS",
     "organization": "",
-    "role": "角色",
-    "period": "20XX.XX—20XX.XX",
-    "summary": "项目经历摘要示例。",
-    "projectSlug": "sample-project"
-  },
-  {
-    "type": "project",
-    "title": "示例项目 B",
-    "organization": "",
-    "role": "角色",
-    "period": "20XX.XX—20XX.XX",
-    "summary": "第二个项目经历示例。",
-    "projectSlug": "sample-project-2"
-  },
-  {
-    "type": "practice",
-    "title": "示例经历",
-    "organization": "组织名称",
-    "role": "角色",
-    "period": "20XX.XX—20XX.XX",
-    "summary": "实践经历摘要示例。",
-    "projectSlug": ""
+    "role": "独立开发者",
+    "period": "待补充",
+    "summary": "面向 RISC-V 64 位的宏内核操作系统，提供 Linux 兼容 ABI 与 Debian 用户态。",
+    "projectSlug": "lios"
   }
 ]

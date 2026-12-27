@@ -1,0 +1,77 @@
+LIOS 是一个面向 RISC-V 64 位的宏内核操作系统，使用 Rust 编写，基于 MeteorOS 改进，运行在 QEMU `virt` 上。内核提供 Linux 兼容的系统调用 ABI，用户态由静态 BusyBox、动态 glibc 2.44、dpkg 和 apt 组成。
+
+LIOS 使用自己的 Rust 内核，Linux 兼容性由系统调用 ABI 提供，不包含 Linux 内核代码。
+
+## 设计目标
+
+- 基础镜像只保留启动、基础交互和安装 Debian 软件包所需的组件。
+- 普通应用通过 apt 安装，不加入基础镜像。
+- 内核 ABI 缺口按具体问题单独修复，不与软件包迁移混在一起。
+- 固定 Debian snapshot 和软件包校验值，保证构建输入可复核。
+
+## 系统架构
+
+```text
+Debian riscv64 软件包
+dpkg / apt
+静态 BusyBox · 动态 glibc 2.44
+Linux 兼容系统调用 ABI
+LIOS 内核：内存、任务、进程、VFS、文件 I/O、网络
+QEMU RISC-V virt
+```
+
+内核工作区按平台、内存、任务与进程、系统调用、文件系统、文件 I/O、网络和设备划分模块。共享 ABI 与内核 API 位于 `api/lios-abi`、`api/lios-api` 和 `api/lios-feat`。
+
+## 根文件系统
+
+基础镜像包含静态 BusyBox、动态 glibc 2.44、dpkg、apt、CA 证书、Debian archive keyring 和固定软件源，使用 merged-/usr 根文件系统。
+
+`make base_img` 生成开发镜像，`make release-base` 生成不包含 `hello`、`hello-c` 等开发程序的发布镜像。
+
+## 软件包管理
+
+dpkg 和 apt 使用固定到 `20261222T000000Z` 的 Debian riscv64 snapshot。软件包列表、下载地址和 SHA-256 校验值固定在仓库脚本中。
+
+```bash
+apt-get update
+apt-get install jq
+apt-get remove jq
+apt-get purge jq
+```
+
+基础镜像只放 bootstrap 组件，普通应用通过 apt 安装。
+
+## 构建和运行
+
+```bash
+git clone https://github.com/zaihangzhizhou/LIOS.git
+cd LIOS
+./scripts/setup_env.sh --verify
+make
+```
+
+`make` 会构建 init 应用和开发基础镜像，并启动 QEMU。`make run-test` 运行测试套件，`make release-base` 生成发布镜像。
+
+## 测试与验证
+
+- v0.2.0 的 CI 检查 Format Check、Build Check、QEMU Basic Test 和 QEMU Unikernel Examples。
+- OSCOMP basic：32 个测试 / 102 项检查 / 0 失败。
+- Unikernel 示例 `hello`、`mm`、`thread`、`timer`、`http` 通过 QEMU 冒烟测试。
+
+## 当前限制
+
+- 用户态环境只有 root。
+- 尚未包含 pty/devpts、完整用户/权限模型、时区配置、服务管理和发行版更新机制。
+
+## 开发路线图
+
+- v0.3.0：基础应用与系统管理，包括终端工具、pty/devpts 和用户/组权限基础。
+- v0.4.0：Python、Git、Nginx，以及 GCC、Make、CMake、pkg-config 等开发工具。
+- v0.5.0+：服务管理、日志、更新和恢复等发行版能力。
+
+## 相关链接
+
+- 项目网站：[LIOS Website](https://zaihangzhizhou.github.io/lios-website/)
+- 代码仓库：[zaihangzhizhou/LIOS](https://github.com/zaihangzhizhou/LIOS)
+- 发布页面：[lios-v0.2.0](https://github.com/zaihangzhizhou/LIOS/releases/tag/lios-v0.2.0)
+- 许可证：Apache-2.0
