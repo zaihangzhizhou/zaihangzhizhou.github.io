@@ -24,5 +24,18 @@
     "website": "https://zaihangzhizhou.github.io/hlwebserver-website/",
     "featured": true,
     "order": 2
+  },
+  {
+    "slug": "gpurt",
+    "title": "GPURT",
+    "summary": "使用 C ABI 的轻量 CUDA 张量算子库，支持 F32、I32、I64 张量、CUDA stream 和 CMake 集成。",
+    "stack": ["C ABI", "CUDA", "C11/C++17", "CMake", "张量算子", "Linux"],
+    "period": "2026.01 至今",
+    "status": "0.1.0 开发版本",
+    "role": "独立开发者",
+    "repo": "https://github.com/zaihangzhizhou/gpurt",
+    "website": "https://zaihangzhizhou.github.io/gpurt-website/",
+    "featured": true,
+    "order": 3
   }
 ]

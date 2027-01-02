@@ -16,5 +16,14 @@
     "period": "2025.09 至今",
     "summary": "用 C++20 编写的 HTTP 服务器库，基于 epoll、非阻塞 I/O 和线程池，提供 HTTP/1.1 连接、路由和静态文件服务。",
     "projectSlug": "hlwebserver"
+  },
+  {
+    "type": "project",
+    "title": "GPURT",
+    "organization": "",
+    "role": "独立开发者",
+    "period": "2026.01 至今",
+    "summary": "使用 C ABI 的 CUDA 张量算子库，支持 F32、I32、I64、CUDA stream 和 CMake 集成。",
+    "projectSlug": "gpurt"
   }
 ]

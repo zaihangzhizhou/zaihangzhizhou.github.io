@@ -1,0 +1,62 @@
+GPURT 是一个使用 C ABI 的轻量 CUDA 张量算子库。公开头文件不包含 CUDA 类型，C11 和 C++17 工程都可以直接调用；当前支持 F32、I32、I64 张量、基础张量算子、默认与自定义 CUDA stream，以及静态库、共享库和 CMake package。
+
+项目目前处于 `0.1.0` 开发阶段，`Tensor` 的 ABI 尚未稳定，站点不提供版本下载。
+
+## 设计目标
+
+- 公开头文件只提供 C ABI，不引入 CUDA 类型。
+- Runtime 负责参数校验、输出分配、dtype 分发和线程局部错误信息。
+- CUDA kernel 与 launch 包装函数集中在 `src/cuda/`，通过指定 stream 异步执行。
+- 同时提供静态库、共享库、CUDA 内核静态库和 `find_package(GPURT)` 集成。
+- 不把 autograd、optimizer、广播、batched matmul 和 Python 绑定作为当前范围。
+
+## 系统架构
+
+```text
+C11 / C++17 调用方
+include/  ·  公开 C ABI
+runtime/  ·  校验、张量、stream、错误状态、dtype 分发
+src/cuda/ ·  kernel 与 launch 包装函数
+CUDA runtime · 设备内存与 stream
+```
+
+`_out` 接口把结果写入调用方提供的张量；不带 `_out` 的接口创建新张量，失败时释放中间资源并返回 `NULL`。错误码和错误信息保存在当前线程，成功调用不会自动清除已有错误。
+
+## 张量与算子
+
+- `Tensor` 支持 F32、I32 和 I64，按行优先连续布局解释；CPU 与 CUDA 张量由 GPURT 统一创建和释放。
+- 逐元素算子包括 `add`、`sub`、`mul`、`div`、`scalar_mul` 和 `relu`。
+- 矩阵算子包括二维 `matmul`、`transpose` 和全局 `dot`。
+- 归约包含 `sum`、`mean`、`max`、`argmax` 及对应的 `rowwise_*` 接口。
+- 另有 `gather`、`mse_loss`、`copy`、`fill`、`zeros` 和 `ones`。
+
+算子 kernel 使用 256 线程的一维 block 处理逐元素和归约路径，矩阵乘法与转置使用 16×16 block。全局归约通过共享内存树和多轮 ping-pong 临时缓冲完成；归约、MSE 和 `dot` 中的临时显存释放会引入隐式同步。
+
+## 构建和验证
+
+需要 Linux、CUDA Toolkit（开发环境为 13.2）、CMake 3.18+ 和 C++17 编译器：
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j"$(nproc)"
+ctest --test-dir build --output-on-failure
+```
+
+默认 CUDA 架构为 `89`，可通过 `-DCMAKE_CUDA_ARCHITECTURES=...` 指定其他架构。完整测试需要 CUDA 设备；`test_c_api` 只使用主机侧接口，可以在没有 GPU 的环境中运行。
+
+`scripts/check.sh` 串联格式检查、构建、CTest、安装和外部工程示例。没有 GPU 时使用 `./scripts/check.sh --build-only`；仓库 CI 当前运行 `--build-only --skip-format`。
+
+## 当前限制
+
+- 计算算子只接受 CUDA 张量；`fill`、`zeros`、`ones` 同时支持 CPU。
+- 不支持广播、batched matmul、reshape view、autograd、optimizer、`F16`/`F64` 和 Python 绑定。
+- `gather` 的越界索引、`I32` 溢出和除零没有运行时检查。
+- 全局归约、MSE、`dot` 和 `mean` 使用临时缓冲，部分调用会隐式同步。
+- `Tensor` 是公开结构体，当前不承诺 ABI 稳定。
+
+## 相关链接
+
+- 项目网站：[GPURT Website](https://zaihangzhizhou.github.io/gpurt-website/)
+- 项目文档：[GPURT Docs](https://zaihangzhizhou.github.io/gpurt-website/docs/)
+- 代码仓库：[zaihangzhizhou/gpurt](https://github.com/zaihangzhizhou/gpurt)
+- 许可证：Apache-2.0

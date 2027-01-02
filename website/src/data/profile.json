@@ -3,12 +3,12 @@
   "englishName": "Haotian Li",
   "role": "计算机科学与技术 · 操作系统与系统软件",
   "headline": "操作系统与系统软件方向",
-  "bio": "杭州电子科技大学计算机科学与技术专业学生，关注操作系统与系统软件，主要项目为 LIOS 与 HLWebServer。",
+  "bio": "杭州电子科技大学计算机科学与技术专业学生，关注操作系统与系统软件，主要项目为 LIOS、HLWebServer 与 GPURT。",
   "github": "https://github.com/zaihangzhizhou",
   "email": "13858632985@163.com",
   "location": "杭州",
   "avatar": "/images/avatar-placeholder.svg",
-  "focus": ["操作系统", "系统软件", "网络服务"],
+  "focus": ["操作系统", "系统软件", "网络服务", "GPU 计算"],
   "skills": [
     "Rust",
     "C",
@@ -17,7 +17,8 @@
     "RISC-V",
     "QEMU",
     "Shell",
-    "Git"
+    "Git",
+    "CUDA"
   ],
   "interests": [],
   "education": [
